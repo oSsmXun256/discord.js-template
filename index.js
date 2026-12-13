@@ -5,12 +5,10 @@ const client = new Client({
   ,partials: [Partials.Message,Partials.Channel,Partials.Reaction,Partials.User,Partials.GuildMember]});
 const { ApplicationCommandType, ApplicationCommandOptionType, ActionRowBuilder, MessageActionRow, ButtonBuilder, ButtonStyle, InteractionType, ActivityType,StringSelectMenuBuilder, StringSelectMenuOptionBuilder, SlashCommandBuilder } = require('discord.js');
 
-const axios = require('axios');
-const fs = require('fs');
 
 async function url_get(url) {
   try {
-    const response = await axios.get(url,{timeout: 4000});
+    const response = await require('axios').get(url,{timeout: 4000});
 
     return response;
   } catch (error) {
